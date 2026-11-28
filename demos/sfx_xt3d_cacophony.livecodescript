@@ -20,7 +20,7 @@ on Cacophony
       put the result into tWhy
       if tWhy is not empty then return "Sfx.Start: " & tWhy
    end if
-   if "org.xtalk.xtbridge" is not among the lines of the loadedExtensions then
+   if "org.xtalk.raylibxtalk" is not among the lines of the loadedExtensions and "org.xtalk.xtbridge" is not among the lines of the loadedExtensions then
       load extension from file "C:/xt3d/extension/module.2.lcm" with resource path "C:/xt3d/extension"
       if the result is not empty then return "xt3d: " & the result
    end if
