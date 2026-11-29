@@ -3,11 +3,24 @@ script "sfx_xt3d_cacophony"
 -- LiveCode's own `play` plays one sound at a time; raylib's mixer (xt3d) plays many.
 -- Needs both extensions built (C:/xtsfx/extension, C:/xt3d/extension). No window needed.
 --
+--   File > Open Stack on this file: plays at once (shows what went wrong, if anything). Or as a library:
 --   start using stack "<path>/LIB_SFX/demos/sfx_xt3d_cacophony.livecodescript"
 --   Cacophony          -- all 8 presets at once, then a volley of overlapping copies
 --   CacophonyStop      -- stop and free everything (Cacophony calls it itself at the end)
 
 local sVoices, sAliases
+
+-- File > Open Stack on this file plays it at once; any problem is shown, not just returned (owner, 28 Nov:
+-- "extension loaded but sfx_xt3d_cacophony does nothing")
+on openStack
+   local tWhy
+   -- the message comes to this stack's card; as a library (start using) other stacks' openStack passes by here too
+   if the long id of the owner of the target is not the long id of me then pass openStack
+   set the title of me to "FOR OWNER | LIB_SFX cacophony - 8 sounds at once through raylib"
+   Cacophony
+   put the result into tWhy
+   if tWhy is not empty then answer "Cacophony did not play:" & return & tWhy
+end openStack
 
 constant kPresets = "coin,laser,explosion,powerup,hit,jump,blip,random"
 
